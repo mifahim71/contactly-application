@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{main :: parent(~{::#home_container},~{::title})}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${userLogged != null ? userLogged.profileName : 'N/A'}"></title>
+</head>
+<body>
+
+  <div id="home_container" class="dark:bg-gray-900 bg-gray-900 min-h-screen">
+    <div>
+      <div data-th-replace="~{sidebar :: sidebar}"></div>
+    </div>
+    <div class="pt-[100px] pl-[10px] sm:pl-[260px]">
+      <div class="grid grid-cols-12">
+        <div class="col-span-3"></div>
+        <div class="col-span-12 md:col-span-6">
+          <div class="pt-[20px] pb-[20px]">
+
+            <form th:action="@{'/user/contacts/add'}"
+                  th:object="${contactForm}"
+                  method="post"
+                  class="max-w-md mx-auto dark:bg-gray-800 p-[30px] rounded"
+                  enctype="multipart/form-data"
+                  novalidate>
+
+            <h1 class="text-4xl text-gray-500 font-bold">Add Contacts</h1>
+            <p class="text-gray-500 pb-[20px] pt-[5px]">This Contact will be directly saved in cloud</p>
+              <div th:replace="~{message::messageBox}"></div>
+              <div class="relative z-0 w-full mb-5 group">
+                <input th:field="*{name}" type="text" name="name" id="name" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="name" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Contact Name</label>
+                <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-red-500 font-light text-1xl"></p>
+  <!--              th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}"-->
+              </div>
+              <div class="relative z-0 w-full mb-5 group">
+                <input th:field="*{email}" type="email" name="floating_email" id="email" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                <label for="email" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email address</label>
+                <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-red-500 font-light text-1xl"></p>
+              </div>
+
+              <div class="grid md:grid-cols-2 md:gap-6">
+                <div class="relative z-0 w-full mb-5 group">
+                  <input th:field="*{phoneNumber}" type="tel"  name="floating_phone" id="phoneNumber" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                  <label for="phoneNumber" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Phone number</label>
+                  <p th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" class="text-red-500 font-light text-1xl"></p>
+                </div>
+                <div class="relative z-0 w-full mb-5 group">
+                  <input th:field="*{address}" type="text" name="address" id="address" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer" placeholder=" " required />
+                  <label for="address" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Address</label>
+                  <p th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="text-red-500 font-light text-1xl"></p>
+                </div>
+              </div>
+              <div class="pb-[20px]">
+
+                <label for="message" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400">Description</label>
+                <textarea th:field="*{description}" id="message" rows="4" class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:placeholder-gray-800 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Write description here..."></textarea>
+
+              </div>
+
+              <div>
+                <label class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-400" for="contactImage">Small file input</label>
+                <input th:field="*{contactImage}" class="block w-full mb-5 text-xs text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:text-gray-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400" id="contactImage" type="file">
+              </div>
+              <div class="flex items-center mb-4">
+                <input th:field="*{favourite}" id="favourite" type="checkbox" value="" class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded-sm focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                <label for="favourite" class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-400">Add To Favourites?</label>
+              </div>
+              <img src="" alt="" class="max-h-32 mx-auto" id="contactImageField">
+              <button type="submit" class="mt-4 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Submit</button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"
+      th:replace="~{main :: parent(~{::#home_container},~{::title})}"
+      xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${userLogged != null ? userLogged.profileName : 'N/A'}"></title>
+</head>
+<body class="bg-gray-900 dark:bg-gray-900">
+
+<div id="home_container" class="min-h-screen flex flex-col sm:flex-row dark:bg-gray-900">
+
+    <!-- Sidebar -->
+    <div data-th-replace="~{sidebar :: sidebar}"
+         class="w-full sm:w-64 flex-shrink-0"></div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex justify-center items-center p-4 sm:p-10 dark:bg-gray-900">
+
+        <div class="w-full max-w-3xl bg-white dark:bg-gray-800 rounded-3xl shadow-2xl relative overflow-hidden">
+
+            <!-- Decorative background -->
+            <div class="absolute -top-20 -right-20 w-40 h-40 sm:w-60 sm:h-60
+                        bg-blue-500/20 dark:bg-blue-400/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-40 h-40 sm:w-60 sm:h-60
+                        bg-indigo-500/20 dark:bg-indigo-400/20 rounded-full blur-3xl"></div>
+
+            <!-- Content -->
+            <div class="relative p-6 sm:p-10 flex flex-col items-center gap-8">
+
+                <!-- Profile Image at Top -->
+                <div class="flex justify-center">
+                    <img th:src="${contact.picture}"
+                         onerror="this.src='https://ia801308.us.archive.org/8/items/whatsapp-smiling-guy-i-accidentally-made/whatsapp%20generic%20person%20dark.jpg'"
+                         alt="Profile"
+                         class="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-blue-500 shadow-lg object-cover">
+                </div>
+
+                <!-- Contact Info -->
+                <div class="w-full space-y-6 text-center">
+
+                    <div>
+                        <h1 th:text="${contact.contactName}"
+                            class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">
+                            John Doe
+                        </h1>
+                        <p class="text-blue-600 dark:text-blue-400 text-base sm:text-lg"></p>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="space-y-3 text-gray-700 dark:text-gray-300 text-sm sm:text-base">
+                        <p class="flex items-center justify-center gap-3">
+                            <span class="text-xl">📧</span>
+                            <span th:text="${contact.email}"></span>
+                        </p>
+                        <p class="flex items-center justify-center gap-3">
+                            <span class="text-xl">📞</span>
+                            <span th:text="${contact.PhoneNumber}"></span>
+                        </p>
+                        <p class="flex items-center justify-center gap-3">
+                            <span class="text-xl">🏠</span>
+                            <span th:text="${contact.address}"></span>
+                        </p>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="bg-gray-100 dark:bg-gray-700 rounded-xl p-4 sm:p-5 shadow-inner text-left">
+                        <h2 class="text-lg sm:text-xl font-semibold mb-2">About</h2>
+                        <p th:text="${contact.description}"
+                           class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm sm:text-base">
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                        <a th:href="@{'/user/contacts/update/' + ${contact.contactsId}}"
+                           class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+                            ✏️ Edit
+                        </a>
+                        <button th:attr="data-id=${contact.contactsId}"
+                                onclick="sweetAl(this.getAttribute('data-id'))"
+                                class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white shadow-md transition">
+                            🗑️ Delete
+                        </button>
+                        <a th:href="@{'/user/contacts'}"
+                           class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-gray-100 shadow-md transition">
+                            ⬅️ Back
+                        </a>
+                        <a th:href="@{'/user/contacts/send-email/' + ${contact.contactsId}}"
+                           class="px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white shadow-md transition">
+                            📧 Send Email
+                        </a>
+                        <a th:href="@{'/user/contacts/' + ${contact.contactsId} + '/export-pdf'}"
+                           class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white shadow-md transition">
+                            📄 Export as PDF
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+

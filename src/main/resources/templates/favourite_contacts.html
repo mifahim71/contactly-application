@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{main :: parent(~{::#home_container},~{::title})}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${userLogged != null ? userLogged.profileName : 'N/A'}"></title>
+</head>
+<body>
+
+<div id="home_container">
+    <div>
+        <div>
+            <div data-th-replace="~{sidebar :: sidebar}"></div>
+        </div>
+        <div class="pt-[100px] pl-[10px] sm:pl-[260px] dark:bg-gray-900 bg-gray-900 min-h-screen">
+            <h1 class="text-6xl text-gray-600 text-center mb-8">Contacts</h1>
+            <div class="ml-4 mr-4">
+
+
+                <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+                    <form th:action="@{'/user/contacts/search'}" class="flex justify-between items-center">
+                        <div class="flex items-center justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4 bg-white dark:bg-gray-900">
+
+                            <label for="table-search-users" class="sr-only">Search</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+                                    </svg>
+                                </div>
+                                <input name="keyword" type="text" id="table-search-users" class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search for users">
+                            </div>
+                            <div>
+                                <button type="submit" class="pl-2 dark:bg-gray-900 text-white rounded cursor-pointer">Search</button>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" onclick="exportTable()" class="pl-2 dark:bg-gray-900 text-white rounded cursor-pointer">Export</button>
+                        </div>
+                    </form>
+                    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">
+                                Name
+                            </th>
+                            <th scope="col" class="px-6 py-3">
+                                Phone Number
+                            </th>
+                            <th scope="col" class="px-6 py-3">
+                                Address
+                            </th>
+                            <th scope="col" class="px-6 py-3">
+                                Action
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:object="${contacts}" th:each="contacts : ${contactList}" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+                            <th scope="row" class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white">
+                                <img class="w-10 h-10 rounded-full" th:src="@{*{picture}}" onerror="this.src='https://ia801308.us.archive.org/8/items/whatsapp-smiling-guy-i-accidentally-made/whatsapp%20generic%20person%20dark.jpg'" alt="Jese image">
+                                <div class="ps-3">
+                                    <div class="text-base font-semibold" th:text="*{contactName}">Neil Sims</div>
+                                    <div class="font-normal text-gray-500" th:text="*{email}">neil.sims@flowbite.com</div>
+                                </div>
+                            </th>
+                            <td class="px-6 py-4" th:text="*{phoneNumber}">
+
+                            </td>
+                            <td class="px-6 py-4" th:text="*{address}">
+
+                            </td>
+                            <td class="px-6 py-4">
+                                <div>
+
+
+                                    <button th:attr="data-id=${contacts.contactsId}"
+                                            onclick="sweetAl(this.getAttribute('data-id'))"
+                                            class="mr-2">
+                                        <i class="fa-solid fa-trash mr-2"></i></button>
+                                    <a th:href="@{'/user/contacts/update/' + *{contactsId}}" class="mr-2"><i class="fa-solid fa-pen mr-2"></i></a>
+                                    <button
+                                            th:attr="data-id=${contacts.contactsId}"
+                                            onclick="goToContacts(this.getAttribute('data-id'))">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+
+                        </tbody>
+                    </table>
+
+
+                    <div th:if="${contactList.totalElements > 0}"
+                         class="pagination-container p-5 text-center">
+                        <nav aria-label="Page navigation example">
+                            <ul class="inline-flex -space-x-px text-base h-10">
+                                <li th:unless="${contactList.first}">
+                                    <a th:href="@{'/user/contacts/favourites'(page=${contactList.number-1})}" class="flex items-center justify-center px-4 h-10 ms-0 leading-tight text-gray-500 bg-white border border-e-0 border-gray-300 rounded-s-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Previous</a>
+                                </li>
+
+                                <li th:each="index : ${#numbers.sequence(1, contactList.totalPages)}">
+                                    <a th:href="@{'/user/contacts/favourites'(page=${index - 1})}"
+                                       th:text="${index}"
+
+                                       th:class="${(index == contactList.number+1)} ? 'flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300
+                                       hover:bg-gray-100 hover:text-gray-700  dark:bg-gray-700 dark:border-gray-700
+                                       dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white'
+                                       : 'flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300
+                                       hover:bg-gray-100 hover:text-gray-700  dark:bg-gray-800 dark:border-gray-700
+                                       dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white'"
+
+                                    >
+                                    </a>
+                                </li>
+
+                                <li th:unless="${contactList.last}">
+                                    <a th:href="@{'/user/contacts/favourites'(page=${contactList.number+1})}" class="flex items-center justify-center px-4 h-10 leading-tight text-gray-500 bg-white border border-gray-300 rounded-e-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white">Next</a>
+                                </li>
+
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <table class="hidden w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400" id="contacts-table">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+            <th scope="col" class="px-6 py-3">
+                Name
+            </th>
+            <th scope="col" class="px-6 py-3">
+                Email
+            </th>
+            <th scope="col" class="px-6 py-3">
+                Phone Number
+            </th>
+            <th scope="col" class="px-6 py-3">
+                Address
+            </th>
+            <th scope="col" class="px-6 py-3">
+                Description
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:object="${contacts}" th:each="contacts : ${contactList}" class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">
+            <th scope="row" class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white">
+                <img class="w-10 h-10 rounded-full" th:src="@{*{picture}}" onerror="this.src='https://cdn.vectorstock.com/i/1000v/66/13/default-avatar-profile-icon-social-media-user-vector-49816613.jpg'" alt="Jese image">
+                <div class="ps-3">
+                    <div class="text-base font-semibold" th:text="*{contactName}">Neil Sims</div>
+                </div>
+            </th>
+            <td class="px-6 py-4" th:text="*{email}">
+
+            </td>
+            <td class="px-6 py-4" th:text="*{phoneNumber}">
+
+            </td>
+            <td class="px-6 py-4" th:text="*{address}">
+
+            </td>
+            <td class="px-6 py-4" th:text="*{description}">
+
+            </td>
+
+        </tr>
+
+
+        </tbody>
+    </table>
+</div>
+
+
+
+
+</body>
+</html>
+
+
+

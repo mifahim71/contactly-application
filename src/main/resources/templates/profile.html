@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{main :: parent(~{::#home_container},~{::title})}" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${userLogged != null ? userLogged.profileName : 'N/A'}"></title>
+</head>
+<body>
+
+    <div id="home_container">
+        <div>
+            <div data-th-replace="~{sidebar :: sidebar}"></div>
+        </div>
+
+        <div class="ml-0 sm:ml-64 p-6 dark:bg-gray-900 h-[100vh] flex justify-center items-center flex-col gap-2">
+            <div class="max-w-4xl mx-auto bg-gray-800 dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <!-- Header -->
+                <div class="flex items-center p-6 space-x-6 bg-gray-700 dark:bg-gray-700">
+                    <img th:src="${user.profilePic}" onerror="this.src='https://ia801308.us.archive.org/8/items/whatsapp-smiling-guy-i-accidentally-made/whatsapp%20generic%20person%20dark.jpg'"  alt="Profile Picture" class="w-24 h-24 rounded-full border-4 border-blue-500">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white" th:text="${user.profileName}">User Name</h2>
+                        <p class="text-gray-300" th:text="${user.email}">email@example.com</p>
+                        <p class="text-gray-400 mt-1" th:text="${user.phoneNumber}">+880123456789</p>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="p-6 border-t border-gray-700">
+                    <h3 class="text-xl font-semibold text-white mb-2">About Me</h3>
+                    <p class="text-gray-300" th:text="${user.about}">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    </p>
+                </div>
+
+                <!-- Actions -->
+                <div class="p-6 border-t border-gray-700 flex justify-end space-x-4">
+                    <a th:href="@{/user/contacts}" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">My Contacts</a>
+                    <a th:href="@{/user/dashboard}" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">Dashboard</a>
+                    <a th:href="@{/logout}" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">Logout</a>
+                </div>
+            </div>
+
+            <!-- About the App -->
+            <div class="max-w-4xl mx-auto mt-8 p-6 bg-gray-800 dark:bg-gray-800 rounded-xl shadow-lg">
+                <h3 class="text-xl font-bold text-white mb-2">About Contactly</h3>
+                <p class="text-gray-300">
+                    Contactly helps you manage your personal and professional contacts efficiently.
+                    You can add, edit, and delete contacts, keep track of important information,
+                    and access everything securely in one place.
+                </p>
+            </div>
+        </div>
+
+
+    </div>
+
+
+</body>
+</html>
+
+
+

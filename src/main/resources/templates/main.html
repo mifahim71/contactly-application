@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="parent(content,title)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:replace="${title}">SVM</title>
+    <link rel="stylesheet" th:href="@{'/css/style.css'}">
+    <link rel="stylesheet" th:href="@{'/css/output.css'}">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+
+</head>
+<body>
+
+    <div th:replace="${content}" class="pl-0 sm:pl-64 pt-20"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@linways/table-to-excel@1.0.4/dist/tableToExcel.min.js"></script>
+    <script>
+
+        const contactImageInput = document.querySelector("#contactImage");
+
+        if (contactImageInput) {
+          contactImageInput.addEventListener('change', (e) => {
+            let file = e.target.files[0];
+            let reader = new FileReader();
+
+            reader.onload = function () {
+              const imageField = document.querySelector("#contactImageField");
+              if (imageField) {
+                imageField.setAttribute("src", reader.result);
+              }
+            };
+
+            reader.readAsDataURL(file);
+          });
+
+          console.log("✅ contactImage listener attached");
+        }
+
+        console.log("hello");
+
+        const goToContacts = (id) => {
+            console.log(id);
+
+            fetch(`http://localhost:8081/api/contacts/${id}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(contact => {
+                console.log("Contact data:", contact);
+                localStorage.setItem('selectedContact', JSON.stringify(contact));
+                window.location.href = `/user/contacts/showContacts/${contact.contactsId}`;
+                // Use the contact data here:
+                // e.g., display in modal or redirect with data
+            })
+            .catch(error => {
+                console.error("Fetch error:", error);
+                alert("Failed to fetch contact data");
+            });
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+               const currentPath = window.location.pathname;
+
+               if (currentPath === '/user/contacts/showContacts') {
+                   const contact = JSON.parse(localStorage.getItem('selectedContact'));
+
+                   if (contact) {
+                            const img = document.getElementById('show-contact-image');
+                            if (img) {
+                                img.src = contact.picture;
+                            }
+                            console.log(contact);
+
+                            document.getElementById('show-contact-name').textContent = contact.contactName;
+                            document.getElementById('show-contact-email').textContent = contact.email;
+                            document.getElementById('show-contact-phone').textContent = contact.phoneNumber;
+                            document.getElementById('show-contact-address').textContent = contact.address;
+                            document.getElementById('show-contact-des').textContent = contact.description;
+
+
+                            // Optionally update name, email, etc.
+                            const nameElem = document.getElementById('contact-name');
+                            if (nameElem) nameElem.textContent = contact.name;
+                        } else {
+                            alert("No contact data found.");
+                        }
+                    }
+        });
+
+
+
+        const sweetAl = (id) => {
+                Swal.fire({
+                      title: "Do you want to delete the contact?",
+                      icon: "warning",
+                      showCancelButton: true,
+                      confirmButtonText: "Delete",
+                    }).then((result) => {
+
+                      if (result.isConfirmed) {
+                        const url = "http://localhost:8081/user/contacts/delete/"+ id;
+                        window.location.replace(url);
+                      } else if (result.isDenied) {
+                        Swal.fire("Contact not deleted", "", "info");
+                    }
+                });
+        }
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const deleteButton = document.querySelector('button[data-contact-id]');
+
+    if(deleteButton) {
+        deleteButton.addEventListener('click', function() {
+            const contactId = this.getAttribute('data-contact-id');
+            if(!contactId) return;
+
+            // SweetAlert example
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Redirect to delete URL
+                    window.location.href = `/user/contacts/delete/${contactId}`;
+                }
+            });
+        });
+    }
+});
+
+        const exportTable = () => {
+
+            TableToExcel.convert(document.getElementById("contacts-table"), {
+              name: "contacts.xlsx",
+              sheet: {
+                name: "Sheet 1"
+              }
+            });
+        }
+
+
+    </script>
+
+
+
+</body>
+</html>
